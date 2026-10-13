@@ -1,7 +1,7 @@
 # VBA regression harness: specification
 
-**Status: specified, not built.** You write the macro; this document is its contract. Do not list VBA on a CV
-until acceptance tests A1 to A6 below pass in Excel.
+**Status: specified, not built.** This document is the macro's contract; it is done when acceptance tests A1 to
+A6 below pass in Excel.
 
 ## Why it exists
 
@@ -12,9 +12,9 @@ loan, binding limits) and 36 seeded random cases. The harness runs the workbook 
 logs every output, so the Excel implementation is tested across the input space rather than at one point.
 
 LibreOffice already runs the same cases (`python excel/regression/run_libreoffice.py`): 912 of 912 checks pass,
-log in `excel/regression/libreoffice_log.csv`. That first run found a defect in the workbook's own Checks sheet
-(the breakeven identity failed for every portfolio already in breach and returned `#DIV/0!` for a zero loan);
-the formula is fixed in `excel/build_nav_workbook.py`. The VBA harness is the Excel run of the same test.
+log in `excel/regression/libreoffice_log.csv`. It caught a defect in the workbook's own Checks sheet (the
+breakeven identity failed for every portfolio already in breach and returned `#DIV/0!` for a zero loan); the
+formula is fixed in `excel/build_nav_workbook.py`. The VBA harness is the Excel run of the same test.
 
 ## Files
 

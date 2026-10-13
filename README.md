@@ -22,8 +22,8 @@ Stress models for the two main fund-finance facilities: **NAV loans**, secured o
       cross-check against the Python results on the shipped inputs: [`excel/nav_facility_stress.xlsx`](excel/nav_facility_stress.xlsx)
 - [x] Regression suite for the workbook: 48 cases (shipped configs, 10 edge cases, 36 seeded random cases) with
       Python-expected outputs; LibreOffice 24.2 evaluates the workbook on every case and passes 912 of 912 checks
-      ([`excel/regression/`](excel/regression/)). Its first run found a defect in the workbook's breakeven check
-      (failed for every portfolio already in breach, `#DIV/0!` at zero loan), now fixed
+      ([`excel/regression/`](excel/regression/)). It caught a defect in the workbook's breakeven check
+      (failed for every portfolio already in breach, `#DIV/0!` at zero loan), fixed in the workbook builder
 - [ ] VBA harness running the same cases inside Excel: specified with acceptance tests in
       [`docs/vba_regression_harness.md`](docs/vba_regression_harness.md), not built
 - [x] Closed-end fund asset coverage: section 18 calculator (reproduces a real fund's reported coverage) and a
