@@ -1,35 +1,28 @@
-# fund-finance-lab
+# NAV loan and subscription line stress models
 
 ![CI](https://github.com/narasimhamungi/fund-finance-lab/actions/workflows/ci.yml/badge.svg)
 
-Stress models for the two main fund-finance facilities: **NAV loans**, secured on a fund's portfolio, and
-**subscription lines**, secured on investors' uncalled commitments. Each model shows how the lender's protections
-(LTV covenants, cash sweeps, borrowing-base eligibility) behave when the portfolio falls or investors drop out.
+Stress models for the two main fund-finance facilities: **NAV loans**, secured on a fund's portfolio, and **subscription lines**, secured on investors' uncalled commitments. Each model shows how the lender's protections (LTV covenants, cash sweeps, borrowing-base eligibility) behave when the portfolio falls or investors drop out. A third model computes a real closed-end fund's statutory asset coverage and reproduces the figure it reported.
 
 > Inputs in `examples/` are **hypothetical and illustrative**, except `cef_coverage_csq_fy2021.json`, which is taken
 > from a public filing (source inside the file). They are not observed market terms, not advice,
 > and not any rating agency's methodology.
 
-## Status
+[![One-page overview](docs/overview.png)](docs/overview.pdf)
 
-- [x] NAV facility: eligible NAV after a single-asset cap and an optional top-N limit, LTV, a diversity covenant,
-      uniform drawdown to the sweep and breach levels, cure amount, largest-asset loss scenarios
-- [x] Subscription line: borrowing base by investor category, availability, mandatory prepayment, uncalled-capital
-      coverage, exclusion and default scenarios
-- [x] Unit tests and CI
-- [x] Explainer: subscription lines vs NAV loans (collateral, advance rates, covenants), with sources: [`docs/explainer.md`](docs/explainer.md)
-- [x] Excel workbook reproducing the NAV model in formulas, with an input sheet, consistency checks and a
-      cross-check against the Python results on the shipped inputs: [`excel/nav_facility_stress.xlsx`](excel/nav_facility_stress.xlsx)
-- [x] Regression suite for the workbook: 48 cases (shipped configs, 10 edge cases, 36 seeded random cases) with
-      Python-expected outputs; LibreOffice 24.2 evaluates the workbook on every case and passes 912 of 912 checks
-      ([`excel/regression/`](excel/regression/)). It caught a defect in the workbook's breakeven check
-      (failed for every portfolio already in breach, `#DIV/0!` at zero loan), fixed in the workbook builder
-- [ ] VBA harness running the same cases inside Excel: specified with acceptance tests in
-      [`docs/vba_regression_harness.md`](docs/vba_regression_harness.md), not built
-- [x] Closed-end fund asset coverage: section 18 calculator (reproduces a real fund's reported coverage) and a
-      legal-document memo on the tests, preferred-share covenants and remedies: [`docs/cef_coverage_memo.md`](docs/cef_coverage_memo.md)
+Results on the shipped inputs are in `outputs/` (`nav/nav_summary.md`, `subline/subline_summary.md`, `coverage_csq_fy2021/coverage_summary.md`) and summarised on the overview page.
 
-## Run
+## What is in it
+
+- **NAV facility:** eligible NAV after a single-asset cap and an optional top-N limit, LTV, a diversity covenant, the uniform drawdown to the sweep and breach levels, the cure amount, and scenarios that write off the largest assets.
+- **Subscription line:** borrowing base by investor category, availability, mandatory prepayment, uncalled-capital coverage, and scenarios where investors are excluded or default.
+- **Closed-end fund asset coverage:** a section 18 calculator that reproduces a real fund's reported coverage, and a memo on the tests, preferred-share covenants and remedies ([`docs/cef_coverage_memo.md`](docs/cef_coverage_memo.md)).
+- **Excel twin of the NAV model** ([`excel/nav_facility_stress.xlsx`](excel/nav_facility_stress.xlsx)): formulas, an input sheet, consistency checks and a cross-check against Python. A regression suite of 48 cases (shipped configs, 10 edge cases, 36 seeded random cases) runs the workbook in LibreOffice 24.2 and passes 912 of 912 checks ([`excel/regression/`](excel/regression/)).
+- An explainer comparing subscription lines and NAV loans (collateral, advance rates, covenants), with sources: [`docs/explainer.md`](docs/explainer.md).
+- Unit tests and CI.
+- Not built: a VBA harness that runs the same cases inside Excel. It is specified with acceptance tests in [`docs/vba_regression_harness.md`](docs/vba_regression_harness.md).
+
+## Run it
 
 ```bash
 pip install -e ".[test]"
@@ -42,6 +35,7 @@ python excel/build_nav_workbook.py   # optional: rebuild the workbook (needs ope
 fund-finance-lab regression-cases    # rebuild excel/regression/cases.csv after any model change
 python excel/regression/run_libreoffice.py   # optional: evaluate the workbook on every case (needs LibreOffice)
 fund-finance-lab verify-log --log excel/regression/libreoffice_log.csv
+python scripts/build_overview.py     # the one-page overview in docs/
 ```
 
 Each run writes CSVs and a summary (`nav_summary.md`, `subline_summary.md`). To model a different facility, copy an
