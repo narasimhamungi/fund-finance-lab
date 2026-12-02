@@ -1,6 +1,6 @@
 # NAV loan and subscription line stress models
 
-![CI](https://github.com/narasimhamungi/fund-finance-lab/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/narasimhamungi/fund-finance-stress-models/actions/workflows/ci.yml/badge.svg)
 
 Stress models for the two main fund-finance facilities: **NAV loans**, secured on a fund's portfolio, and **subscription lines**, secured on investors' uncalled commitments. Each model shows how the lender's protections (LTV covenants, cash sweeps, borrowing-base eligibility) behave when the portfolio falls or investors drop out. A third model computes a real closed-end fund's statutory asset coverage and reproduces the figure it reported.
 
